@@ -46,7 +46,7 @@ I like building performance-critical systems and practical tools from first prin
 
 <!-- OSS_START -->
 - **Merged** — [`PrismorSec/prismor#1111`](https://github.com/PrismorSec/prismor/pull/1111): `feat(mcp-gateway): cap distinct tools per session (#273)`
-- **Open** — [`cpeditor/cpeditor#1563`](https://github.com/cpeditor/cpeditor/pull/1563): `fix(preferences): prevent CJK U+3007 digit rendering in Windows spinboxes`
+- **Merged** — [`cpeditor/cpeditor#1563`](https://github.com/cpeditor/cpeditor/pull/1563): `fix(preferences): prevent CJK U+3007 digit rendering in Windows spinboxes`
 - **Merged** — [`EDC-BITM/EDC-BITM#43`](https://github.com/EDC-BITM/EDC-BITM/pull/43): `perf(Speakerspage):optimized the speaker page images`
 - **Merged** — [`EDC-BITM/EDC-BITM#38`](https://github.com/EDC-BITM/EDC-BITM/pull/38): `Update speakers page with new profiles`
 <!-- OSS_END -->
