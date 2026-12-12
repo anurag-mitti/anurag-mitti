@@ -40,13 +40,13 @@
     <text x="460" y="18.5" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#1f172b">EDGE AI</text>
   </g>
 
-  <text x="28" y="176" font-family="'Space Grotesk', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500" fill="#cfc7e6">Building performance-critical C++20 systems, epoll reactors, and real-time edge inference.</text>
+  <text x="28" y="176" font-family="'Space Grotesk', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#f7f4ee">Break it till you make it.</text>
 
   <g transform="translate(686, 68)">
     <rect x="3" y="3" width="114" height="72" rx="6" fill="#b49eff"/>
     <rect x="0" y="0" width="114" height="72" rx="6" fill="#221c35" stroke="#f7f4ee" stroke-width="2.5"/>
-    <text x="57" y="27" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="700" fill="#cfc7e6">STATUS</text>
+    <text x="57" y="27" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="700" fill="#cfc7e6">SEEKING</text>
     <line x1="14" y1="35" x2="100" y2="35" stroke="#f7f4ee" stroke-width="1.5"/>
-    <text x="57" y="55" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="14" font-weight="800" fill="#f7f4ee">INTERN '26</text>
+    <text x="57" y="55" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="14" font-weight="800" fill="#f7f4ee">INTERN '27</text>
   </g>
 </svg>
