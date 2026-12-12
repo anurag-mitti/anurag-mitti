@@ -52,6 +52,8 @@ jobs:
               status = "Merged" if merged else "Open"
               repo_url = item.get("repository_url", "")
               repo_name = "/".join(repo_url.split("/")[-2:])
+              if repo_name.upper().startswith("EDC-BITM/"):
+                  continue
               number = item.get("number")
               html_url = item.get("html_url")
               title = (item.get("title") or "").replace("`", "'").strip()

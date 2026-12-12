@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="158" viewBox="0 0 272 158" role="img" aria-label="Open Source Contribution: PrismorSec/prismor">
+  <rect x="8" y="8" width="256" height="142" rx="8" fill="#b49eff"/>
+  <rect x="3" y="3" width="256" height="142" rx="8" fill="#221c35" stroke="#f7f4ee" stroke-width="2.5"/>
+
+  <rect x="3" y="3" width="256" height="32" rx="8" fill="#b49eff" stroke="#f7f4ee" stroke-width="2.5"/>
+  <rect x="3" y="21" width="256" height="14" fill="#b49eff"/>
+  <line x1="3" y1="35" x2="259" y2="35" stroke="#f7f4ee" stroke-width="2.5"/>
+
+  <text x="14" y="23" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="800" fill="#1f172b">AGENT SECURITY</text>
+  <text x="250" y="23" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="800" fill="#1f172b">PR -&gt;</text>
+
+  <text x="16" y="68" font-family="'Space Grotesk', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" fill="#f7f4ee">PrismorSec/prismor</text>
+
+  <text x="16" y="95" font-family="'Space Grotesk', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" fill="#cfc7e6">MCP gateway tool-cap &amp; runtime</text>
+  <text x="16" y="114" font-family="'Space Grotesk', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="500" fill="#cfc7e6">control plane security.</text>
+
+  <text x="16" y="136" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="700" fill="#f7f4ee">MERGED #1111</text>
+</svg>

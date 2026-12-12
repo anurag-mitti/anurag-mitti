@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="216" viewBox="0 0 840 216" role="img" aria-label="Anurag Mitti - Systems Engineering, Distributed Backends, Edge AI">
+  <defs>
+    <pattern id="grid-hero-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#2b2342" stroke-width="1"/>
+  </pattern>
+    <style>
+      .pulse { animation: pulseDot 1.8s steps(2, end) infinite; }
+      @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+    </style>
+  </defs>
+
+  <rect x="10" y="10" width="820" height="196" rx="8" fill="#ff7847"/>
+  <rect x="4" y="4" width="820" height="196" rx="8" fill="#161221" stroke="#f7f4ee" stroke-width="3"/>
+  <rect x="6" y="6" width="816" height="192" rx="6" fill="url(#grid-hero-dark)"/>
+
+  <rect x="4" y="4" width="820" height="38" rx="8" fill="#b49eff" stroke="#f7f4ee" stroke-width="3"/>
+  <rect x="4" y="28" width="820" height="14" fill="#b49eff"/>
+  <line x1="4" y1="42" x2="824" y2="42" stroke="#f7f4ee" stroke-width="3"/>
+
+  <text x="24" y="29" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="13" font-weight="700" fill="#1f172b" letter-spacing="0.8">ANURAG-MITTI // README.MD</text>
+
+  <g transform="translate(492, 10)">
+    <rect x="2" y="2" width="312" height="24" rx="4" fill="#1f172b"/>
+    <rect x="0" y="0" width="312" height="24" rx="4" fill="#ff7847" stroke="#1f172b" stroke-width="2"/>
+    <circle cx="14" cy="12" r="4.5" fill="#96e676" stroke="#1f172b" stroke-width="1.5" class="pulse"/>
+    <text x="26" y="16" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="800" fill="#1f172b" letter-spacing="0.4">OPEN TO SWE &amp; SYSTEMS INTERN ROLES</text>
+  </g>
+
+  <text x="28" y="102" font-family="'Space Grotesk', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#f7f4ee" letter-spacing="-1">ANURAG MITTI</text>
+
+  <g transform="translate(28, 120)">
+    <rect x="0" y="0" width="184" height="28" rx="4" fill="#96e676" stroke="#f7f4ee" stroke-width="2"/>
+    <text x="92" y="18.5" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#1f172b">SYSTEMS ENGINEERING</text>
+
+    <rect x="194" y="0" width="204" height="28" rx="4" fill="#f5d04c" stroke="#f7f4ee" stroke-width="2"/>
+    <text x="296" y="18.5" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#1f172b">DISTRIBUTED BACKENDS</text>
+
+    <rect x="408" y="0" width="104" height="28" rx="4" fill="#b49eff" stroke="#f7f4ee" stroke-width="2"/>
+    <text x="460" y="18.5" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#1f172b">EDGE AI</text>
+  </g>
+
+  <text x="28" y="176" font-family="'Space Grotesk', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500" fill="#cfc7e6">Building performance-critical C++20 systems, epoll reactors, and real-time edge inference.</text>
+
+  <g transform="translate(686, 68)">
+    <rect x="3" y="3" width="114" height="72" rx="6" fill="#b49eff"/>
+    <rect x="0" y="0" width="114" height="72" rx="6" fill="#221c35" stroke="#f7f4ee" stroke-width="2.5"/>
+    <text x="57" y="27" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="700" fill="#cfc7e6">STATUS</text>
+    <line x1="14" y1="35" x2="100" y2="35" stroke="#f7f4ee" stroke-width="1.5"/>
+    <text x="57" y="55" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="14" font-weight="800" fill="#f7f4ee">INTERN '26</text>
+  </g>
+</svg>
