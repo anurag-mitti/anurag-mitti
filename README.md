@@ -4,7 +4,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark-v2.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light-v2.svg" />
-  <img alt="Anurag Mitti — Systems Engineering, Distributed Backends, Edge AI (Open to SWE & Systems Intern Roles)" src="./assets/hero-light-v2.svg" width="840" />
+  <img alt="Anurag Mitti — IIT Bombay Intern | Systems Engineering, Distributed Backends, Edge AI (Open to SWE & Systems Intern Roles)" src="./assets/hero-light-v2.svg" width="840" />
 </picture>
 
 <br /><br />

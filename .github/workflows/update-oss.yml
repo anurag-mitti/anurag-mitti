@@ -23,21 +23,37 @@ jobs:
           import json
           import os
           import re
+          import urllib.error
+          import urllib.parse
           import urllib.request
 
           USERNAME = "anurag-mitti"
-          URL = f"https://api.github.com/search/issues?q=type:pr+author:{USERNAME}+-user:{USERNAME}+is:public&sort=created&order=desc&per_page=20"
+          PARAMS = urllib.parse.urlencode({
+              "q": f"type:pr author:{USERNAME}",
+              "sort": "created",
+              "order": "desc",
+              "per_page": 20,
+          })
+          URL = f"https://api.github.com/search/issues?{PARAMS}"
 
-          req = urllib.request.Request(
-              URL,
-              headers={
+          def fetch_prs(use_auth: bool) -> dict:
+              headers = {
                   "Accept": "application/vnd.github+json",
-                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
                   "User-Agent": "update-oss-workflow",
-              },
-          )
-          with urllib.request.urlopen(req, timeout=30) as resp:
-              data = json.loads(resp.read().decode("utf-8"))
+              }
+              if use_auth and os.environ.get("GH_TOKEN"):
+                  headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
+              req = urllib.request.Request(URL, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          try:
+              data = fetch_prs(use_auth=True)
+          except urllib.error.HTTPError as err:
+              if err.code in (403, 422):
+                  data = fetch_prs(use_auth=False)
+              else:
+                  raise
 
           lines = []
           for item in data.get("items", []):
@@ -52,6 +68,8 @@ jobs:
               status = "Merged" if merged else "Open"
               repo_url = item.get("repository_url", "")
               repo_name = "/".join(repo_url.split("/")[-2:])
+              if repo_name.lower().startswith(f"{USERNAME.lower()}/"):
+                  continue
               if repo_name.upper().startswith("EDC-BITM/"):
                   continue
               number = item.get("number")
