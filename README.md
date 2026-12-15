@@ -56,7 +56,8 @@
 <summary><b>Live PR Feed (auto-synced)</b></summary>
 
 <!-- OSS_START -->
-- **Open** — [`CERT-Polska/Artemis#3649`](https://github.com/CERT-Polska/Artemis/pull/3649): `Don't crash on domains with underscores in the classifier and subdomain enumeration`
+- **Merged** — [`CERT-Polska/Artemis#3691`](https://github.com/CERT-Polska/Artemis/pull/3691): `Use the scanned target as top_level_target in the NTLM recon reporter`
+- **Merged** — [`CERT-Polska/Artemis#3649`](https://github.com/CERT-Polska/Artemis/pull/3649): `Don't crash on domains with underscores in the classifier and subdomain enumeration`
 - **Merged** — [`CERT-Polska/Artemis#3645`](https://github.com/CERT-Polska/Artemis/pull/3645): `Return 4xx instead of 500 for invalid API parameters`
 - **Merged** — [`CERT-Polska/Artemis#3625`](https://github.com/CERT-Polska/Artemis/pull/3625): `Ignore blank lines in the targets field of the add-targets form`
 - **Merged** — [`PrismorSec/prismor#1111`](https://github.com/PrismorSec/prismor/pull/1111): `feat(mcp-gateway): cap distinct tools per session (#273)`
