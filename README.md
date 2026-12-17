@@ -50,7 +50,13 @@
   </picture>
 </a>
 
+</div>
+
 <br />
+
+<div align="center">
+
+### Merged PRs
 
 <!-- OSS_START -->
 [![CERT-Polska/Artemis](https://img.shields.io/badge/CERT--Polska%2FArtemis-4%20merged%20PRs-96e676?style=for-the-badge&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/CERT-Polska/Artemis/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
@@ -59,6 +65,8 @@
 <!-- OSS_END -->
 
 </div>
+
+<br />
 
 <br />
 
