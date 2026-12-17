@@ -1,6 +1,18 @@
 {
-  "CERT-Polska/Artemis": [3691, 3649, 3645, 3625],
-  "PrismorSec/prismor": [1111],
-  "cpeditor/cpeditor": [1563],
-  "llaske/sugarizer": [2270]
+  "CERT-Polska/Artemis": [
+    3715,
+    3691,
+    3649,
+    3645,
+    3625
+  ],
+  "PrismorSec/prismor": [
+    1111
+  ],
+  "cpeditor/cpeditor": [
+    1563
+  ],
+  "llaske/sugarizer": [
+    2270
+  ]
 }
