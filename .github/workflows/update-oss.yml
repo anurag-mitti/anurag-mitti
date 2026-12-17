@@ -16,15 +16,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Update Open Source Contributions in README.md
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - << 'EOF'
           import json
+          import os
           import re
+          import urllib.parse
           import urllib.request
 
           USERNAME = "anurag-mitti"
+          STATE_PATH = ".github/oss-prs.json"
+          COLORS = ["96e676", "b49eff", "f5d04c", "7ce0f4", "ff7847"]
           HEADERS = {
               "Accept": "application/vnd.github+json",
               "User-Agent": "update-oss-workflow",
@@ -35,17 +37,13 @@ jobs:
               with urllib.request.urlopen(req, timeout=30) as resp:
                   return json.loads(resp.read().decode("utf-8"))
 
-          with open("README.md", "r", encoding="utf-8") as f:
-              content = f.read()
+          def badge_escape(text: str) -> str:
+              return text.replace("-", "--").replace("_", "__")
 
-          pattern = re.compile(r"(<!-- OSS_START -->\n)(.*?)(\n<!-- OSS_END -->)", re.DOTALL)
-          match = pattern.search(content)
-          if not match:
-              raise SystemExit("Markers <!-- OSS_START --> / <!-- OSS_END --> not found in README.md")
-
-          candidates = set()
-          for repo, num in re.findall(r"\[`([^/`]+/[^/`#]+)#(\d+)`\]", match.group(2)):
-              candidates.add((repo, int(num)))
+          tracked = {}
+          if os.path.exists(STATE_PATH):
+              with open(STATE_PATH, "r", encoding="utf-8") as f:
+                  tracked = json.load(f)
 
           events = get_json(f"https://api.github.com/users/{USERNAME}/events/public?per_page=100")
           for ev in events:
@@ -53,36 +51,74 @@ jobs:
                   continue
               repo = (ev.get("repo") or {}).get("name", "")
               num = ((ev.get("payload") or {}).get("pull_request") or {}).get("number")
-              if repo and num:
-                  candidates.add((repo, int(num)))
-
-          prs = []
-          for repo, num in candidates:
+              if not repo or not num:
+                  continue
               if repo.lower().startswith(f"{USERNAME.lower()}/") or repo.upper().startswith("EDC-BITM/"):
                   continue
-              pr = get_json(f"https://api.github.com/repos/{repo}/pulls/{num}")
-              merged = bool(pr.get("merged"))
-              state = pr.get("state")
-              if not merged and state != "open":
+              nums = set(tracked.get(repo, []))
+              nums.add(int(num))
+              tracked[repo] = sorted(nums, reverse=True)
+
+          merged_by_repo = []
+          for repo, nums in list(tracked.items()):
+              if repo.lower().startswith(f"{USERNAME.lower()}/") or repo.upper().startswith("EDC-BITM/"):
                   continue
-              prs.append({
-                  "created_at": pr.get("created_at", ""),
-                  "status": "Merged" if merged else "Open",
-                  "repo": repo,
-                  "number": num,
-                  "url": pr.get("html_url"),
-                  "title": (pr.get("title") or "").replace("`", "'").strip(),
-              })
+              merged_count = 0
+              latest_merged_at = ""
+              kept_nums = []
+              for num in nums:
+                  pr = get_json(f"https://api.github.com/repos/{repo}/pulls/{num}")
+                  if pr.get("merged"):
+                      merged_count += 1
+                      kept_nums.append(num)
+                      merged_at = pr.get("merged_at") or ""
+                      if merged_at > latest_merged_at:
+                          latest_merged_at = merged_at
+                  elif pr.get("state") == "open":
+                      kept_nums.append(num)
+              if kept_nums:
+                  tracked[repo] = sorted(set(kept_nums), reverse=True)
+              else:
+                  tracked.pop(repo, None)
 
-          prs.sort(key=lambda x: x["created_at"], reverse=True)
-          lines = [
-              f"- **{p['status']}** — [`{p['repo']}#{p['number']}`]({p['url']}): `{p['title']}`"
-              for p in prs[:8]
-          ]
+              if merged_count > 0:
+                  merged_by_repo.append({
+                      "repo": repo,
+                      "count": merged_count,
+                      "latest": latest_merged_at,
+                  })
 
-          if not lines:
-              print("No open or merged external PRs found; leaving README.md unchanged.")
+          merged_by_repo.sort(key=lambda x: (x["count"], x["latest"]), reverse=True)
+
+          with open(STATE_PATH, "w", encoding="utf-8") as f:
+              json.dump(tracked, f, indent=2)
+              f.write("\n")
+
+          if not merged_by_repo:
+              print("No merged external PRs found; leaving README.md unchanged.")
               raise SystemExit(0)
+
+          lines = []
+          for idx, item in enumerate(merged_by_repo):
+              repo = item["repo"]
+              count = item["count"]
+              color = COLORS[idx % len(COLORS)]
+              label = urllib.parse.quote(badge_escape(repo), safe="")
+              suffix = "PR" if count == 1 else "PRs"
+              msg = urllib.parse.quote(f"{count} merged {suffix}", safe="")
+              badge_url = (
+                  f"https://img.shields.io/badge/{label}-{msg}-{color}"
+                  "?style=for-the-badge&logo=github&logoColor=f7f4ee&labelColor=161221"
+              )
+              link_url = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged"
+              lines.append(f"[![{repo}]({badge_url})]({link_url})")
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          pattern = re.compile(r"(<!-- OSS_START -->\n)(.*?)(\n<!-- OSS_END -->)", re.DOTALL)
+          if not pattern.search(content):
+              raise SystemExit("Markers <!-- OSS_START --> / <!-- OSS_END --> not found in README.md")
 
           new_block = "\n".join(lines)
           updated = pattern.sub(rf"\g<1>{new_block}\g<3>", content, count=1)
@@ -97,12 +133,12 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet README.md; then
+          if git diff --quiet README.md .github/oss-prs.json; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md .github/oss-prs.json
           git commit -m "chore: update open source contributions"
           git push

@@ -50,22 +50,15 @@
   </picture>
 </a>
 
-</div>
-
-<details>
-<summary><b>Live PR Feed (auto-synced)</b></summary>
+<br />
 
 <!-- OSS_START -->
-- **Open** — [`llaske/sugarizer#2270`](https://github.com/llaske/sugarizer/pull/2270): `Fix Vote activity localizeTimestamp on timestamps older than a minute`
-- **Merged** — [`CERT-Polska/Artemis#3691`](https://github.com/CERT-Polska/Artemis/pull/3691): `Use the scanned target as top_level_target in the NTLM recon reporter`
-- **Merged** — [`CERT-Polska/Artemis#3649`](https://github.com/CERT-Polska/Artemis/pull/3649): `Don't crash on domains with underscores in the classifier and subdomain enumeration`
-- **Merged** — [`CERT-Polska/Artemis#3645`](https://github.com/CERT-Polska/Artemis/pull/3645): `Return 4xx instead of 500 for invalid API parameters`
-- **Merged** — [`CERT-Polska/Artemis#3625`](https://github.com/CERT-Polska/Artemis/pull/3625): `Ignore blank lines in the targets field of the add-targets form`
-- **Merged** — [`PrismorSec/prismor#1111`](https://github.com/PrismorSec/prismor/pull/1111): `feat(mcp-gateway): cap distinct tools per session (#273)`
-- **Merged** — [`cpeditor/cpeditor#1563`](https://github.com/cpeditor/cpeditor/pull/1563): `fix(preferences): prevent CJK U+3007 digit rendering in Windows spinboxes`
+[![CERT-Polska/Artemis](https://img.shields.io/badge/CERT--Polska%2FArtemis-4%20merged%20PRs-96e676?style=for-the-badge&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/CERT-Polska/Artemis/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
+[![PrismorSec/prismor](https://img.shields.io/badge/PrismorSec%2Fprismor-1%20merged%20PR-b49eff?style=for-the-badge&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/PrismorSec/prismor/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
+[![cpeditor/cpeditor](https://img.shields.io/badge/cpeditor%2Fcpeditor-1%20merged%20PR-f5d04c?style=for-the-badge&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/cpeditor/cpeditor/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
 <!-- OSS_END -->
 
-</details>
+</div>
 
 <br />
 
