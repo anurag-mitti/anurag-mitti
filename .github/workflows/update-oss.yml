@@ -26,7 +26,7 @@ jobs:
 
           USERNAME = "anurag-mitti"
           STATE_PATH = ".github/oss-prs.json"
-          COLORS = ["96e676", "b49eff", "f5d04c", "7ce0f4", "ff7847"]
+          BADGE_COLOR = "30363d"
           HEADERS = {
               "Accept": "application/vnd.github+json",
               "User-Agent": "update-oss-workflow",
@@ -99,16 +99,15 @@ jobs:
               raise SystemExit(0)
 
           lines = []
-          for idx, item in enumerate(merged_by_repo):
+          for item in merged_by_repo:
               repo = item["repo"]
               count = item["count"]
-              color = COLORS[idx % len(COLORS)]
               label = urllib.parse.quote(badge_escape(repo), safe="")
               suffix = "PR" if count == 1 else "PRs"
               msg = urllib.parse.quote(f"{count} merged {suffix}", safe="")
               badge_url = (
-                  f"https://img.shields.io/badge/{label}-{msg}-{color}"
-                  "?style=for-the-badge&logo=github&logoColor=f7f4ee&labelColor=161221"
+                  f"https://img.shields.io/badge/{label}-{msg}-{BADGE_COLOR}"
+                  "?style=flat-square&logo=github&logoColor=f7f4ee&labelColor=161221"
               )
               link_url = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USERNAME}+is%3Amerged"
               lines.append(f"[![{repo}]({badge_url})]({link_url})")
