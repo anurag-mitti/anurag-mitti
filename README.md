@@ -61,6 +61,7 @@
 <!-- OSS_START -->
 [![llaske/sugarizer](https://img.shields.io/badge/llaske%2Fsugarizer-4%20merged%20PRs-30363d?style=flat-square&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/llaske/sugarizer/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
 [![CERT-Polska/Artemis](https://img.shields.io/badge/CERT--Polska%2FArtemis-4%20merged%20PRs-30363d?style=flat-square&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/CERT-Polska/Artemis/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
+[![p4lang/behavioral-model](https://img.shields.io/badge/p4lang%2Fbehavioral--model-1%20merged%20PR-30363d?style=flat-square&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/p4lang/behavioral-model/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
 [![cpeditor/cpeditor](https://img.shields.io/badge/cpeditor%2Fcpeditor-1%20merged%20PR-30363d?style=flat-square&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/cpeditor/cpeditor/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
 [![PrismorSec/prismor](https://img.shields.io/badge/PrismorSec%2Fprismor-1%20merged%20PR-30363d?style=flat-square&logo=github&logoColor=f7f4ee&labelColor=161221)](https://github.com/PrismorSec/prismor/pulls?q=is%3Apr+author%3Aanurag-mitti+is%3Amerged)
 <!-- OSS_END -->
